@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Getti Hutauruk's Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-color: #f7f9fc;
+        }
+
+        .hero-background {
+            background: linear-gradient(135deg, #1f2937, #3b82f6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 15px 15px;
+            opacity: 0.2;
+        }
+        
+        .card {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: #1f2937;
+        }
+
+        .section-subtitle {
+            color: #6b7280;
+        }
+
+        .icon-box {
+            background-color: #e0f2fe;
+            color: #2563eb;
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+        }
+
+        /* SLider for projects */
+        .tools-slider-container, .projects-slider-container {
+            position: relative;
+        }
+
+        .tools-slider, .projects-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
+            gap: 1rem; /* Added gap between cards */
+        }
+
+        .tools-slider::-webkit-scrollbar, .projects-slider::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .tools-slider .card, .projects-slider .card {
+            flex: 0 0 auto;
+            width: 250px;
+            scroll-snap-align: start;
+        }
+
+        .slider-button {
+            background-color: white;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .slider-button:hover {
+            background-color: #f3f4f6;
+            border-color: #9ca3af;
+        }
+
+        .project-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        .project-details.expanded {
+            max-height: 1000px; /* A large value to allow for smooth transition */
+        }
+
+        /* Modal for Activities */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #4b5563;
+        }
+
+        .image-gallery {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 1rem;
+        }
+
+        .image-gallery img {
+            max-width: 80vw;
+            height: auto;
+            border-radius: 0.5rem;
+            scroll-snap-align: center;
+            object-fit: contain;
+        }
+        /* Timeline styles */
+        .timeline-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #ffffff;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: #000000;
+            border: 4px solid #3b82f6;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .timeline-item.left {
+            left: 0;
+        }
+        .timeline-item.right {
+            left: 50%;
+        }
+        .timeline-item.right::after {
+            left: -16px;
+        }
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: #ffffff;
+            position: relative;
+            border-radius: 6px;
+        }
+        .timeline-date {
+            padding: 8px 12px;
+            background-color: #3b82f6;
+            color: #fff;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* Responsiveness for timeline */
+        @media screen and (max-width: 600px) {
+            .timeline-container::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-item.right {
+                left: 0%;
+            }
+            .timeline-item.left::after, .timeline-item.right::after {
+                left: 15px;
+            }
+        }
+        
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- Hero Section -->
+<header class="relative bg-gradient-to-r from-blue-900 via-blue-800 to-blue-600 text-white py-20 md:py-32 overflow-hidden">
+  <div class="container mx-auto px-6 lg:px-12 grid md:grid-cols-2 gap-16 items-center">
+    
+    <!-- Profile + Stats -->
+    <div class="flex flex-col items-center md:items-start text-center md:text-left space-y-8">
+      <!-- Profile Image -->
+      <div class="w-52 h-52 md:w-60 md:h-60 rounded-full overflow-hidden border-4 border-white shadow-xl transform hover:scale-105 transition-transform duration-500">
+        <img src="assets/img/PFP2.jpg" alt="Profile Picture" class="w-full h-full object-cover">
+      </div>
+
+      <!-- Stats -->
+      <div class="flex flex-wrap justify-center md:justify-start gap-10">
+        <div class="text-center">
+          <p class="text-4xl font-extrabold">10+</p>
+          <p class="text-sm opacity-80">Projects</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl font-extrabold">8+</p>
+          <p class="text-sm opacity-80">Technologies</p>
+        </div>
+        <div class="text-center">
+          <p class="text-4xl font-extrabold">100%</p>
+          <p class="text-sm opacity-80">Dedication</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bio + CTA -->
+    <div class="flex flex-col justify-center items-center md:items-start text-center md:text-left space-y-6">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
+        Joshua Getti Hutauruk
+      </h1>
+      <p class="text-base md:text-lg lg:text-xl leading-relaxed opacity-90 max-w-2xl">
+        Hi, my name is Joshua, and I’m currently pursuing a Bachelor’s degree in Information Systems at Bina Nusantara University. 
+        I have a strong passion for technology, problem-solving, and continuous learning, especially in areas like software development, AI, and full-stack projects. 
+        Beyond academics, I’ve been involved in student organizations, social campaigns, and other activities, where I developed teamwork, leadership, and communication skills.
+        I enjoy exploring new tools, building projects that make life easier, and sharing knowledge with others. In my free time, I like reading books, playing instruments, and computer games, 
+        which balance my curiosity for tech with creativity and fun.
+      </p>
+
+      <!-- Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 pt-2">
+        <a href="#projects" 
+           class="bg-white text-blue-700 font-semibold py-3 px-8 rounded-lg shadow-md hover:bg-gray-100 transition duration-300">
+          View My Projects
+        </a>
+        <a href="#contact" 
+           class="border border-white text-white font-semibold py-3 px-8 rounded-lg hover:bg-white hover:text-blue-700 transition duration-300">
+          Get In Touch
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- Featured Projects Section -->
+<section id="projects" class="py-16 md:py-24 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-extrabold section-title">Featured Projects</h2>
+            <p class="mt-2 text-base md:text-lg section-subtitle max-w-2xl mx-auto">
+                I am interested in exploring the intersection of business and technology through innovative solutions. Click on any project to see detailed contributions and technical implementations.
+            </p>
+        </div>
+        
+        <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Project Card 1 -->
+            <div class="card p-6 project-card-item" data-project="project1">
+                <img src="assets/img/Project 1/Logo.png" alt="Project 1" class="rounded-md mb-4 w-full h-auto object-cover">
+                <h3 class="text-xl font-bold mb-2">Stora</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    StorageApp is a file management platform where users can upload, store, and process documents. It combines Laravel (PHP) as the main application backend with Python services for advanced file handling.
+                    
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">MySQL</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Laravel</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Python</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Python FastAPI Service</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full"Docker Compose"</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">SQL Server</span>
+                </div>
+                <a class="details-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer">
+                    <span>Show Details & Contributions</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+            
+            <!-- Project Card 2 -->
+            <div class="card p-6 project-card-item" data-project="project2">
+                <img src="assets/img/Project 2/Logo Track.png" alt="Project 2" class="rounded-md mb-4 w-full h-auto object-cover">
+                <h3 class="text-xl font-bold mb-2">Habit Tracker</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                   Developed with **Flutter** and **Dart**, Habit Tracker is a mobile app for managing daily tasks and habits. It offers features like habit tracking, reminders, progress visualization, and syncing via **Firebase** for real-time data storage and authentication.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Flutter</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Dart</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Firebase</span>
+                </div>
+                <a class="details-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer">
+                    <span>Show Details & Contributions</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Project Card 3 -->
+            <div class="card p-6 project-card-item" data-project="project3">
+                <img src="assets/img/Project 3/logo.png" alt="Project 3" class="rounded-md mb-4 w-full h-auto object-cover">
+                <h3 class="text-xl font-bold mb-2">KosYuk!</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                   KosYuk! is a idea about web & mobile platform concept designed to help students and young professionals quickly find boarding houses (kos) nearby. It emphasizes trust and reliability via verified listings, seamless search filters, and clear booking details. My role included research, data modeling, and interface design to ensure usability.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Research</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Data Analyst</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Design</span>
+                </div>
+                <a class="details-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer">
+                    <span>Show Details & Contributions</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Project Card 4 -->
+            <div class="card p-6 project-card-item" data-project="project4">
+                <img src="assets/img/Project 4/Screenshot 2025-09-24 130101.png" alt="Project 4" class="rounded-md mb-4 w-full h-auto object-cover">
+                <h3 class="text-xl font-bold mb-2">BKENTWorkshop</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    Our product idea that specializes in UI/UX development for applications that focus on workshop services. We are committed to providing solutions that make it easier for motorists to repair or maintain their vehicles effectively and efficiently.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Research</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Data Analyst</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Design</span>
+                </div>
+                <a class="details-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer">
+                    <span>Show Details & Contributions</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+
+            
+            
+            <!-- Project Card 6 -->
+            <div class="card p-6 project-card-item" data-project="project6">
+                <img src="assets/img/Project 7/Screenshot 2025-09-24 194700.png" alt="Project 6" class="rounded-md mb-4 w-full h-auto object-cover">
+                <h3 class="text-xl font-bold mb-2">Titanic Survival Prediction</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    This data analysis project uses machine learning models to predict passenger survival on the Titanic.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Python</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Pandas</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Scikit-learn</span>
+                </div>
+                <a class="details-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer">
+                    <span>Show Details & Contributions</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Project Card 7 -->
+            <div class="card p-6 project-card-item" data-project="project7">
+                <img src="assets/img/Project 6/Screenshot 2025-09-24 153925.png" alt="Project 7" class="rounded-md mb-4 w-full h-auto object-cover">
+                <h3 class="text-xl font-bold mb-2">Healink</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    Healink, is a comprehensive application designed to facilitate travel planning and execution. The app offers a variety of features that cater to various aspects of travel, from booking flights and accommodation to navigating destinations and managing travel plans.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Research</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Data Analyst</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Design</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">UI/UX</span>
+                </div>
+                <a class="details-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer">
+                    <span>Show Details & Contributions</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Project Card 8 -->
+            <div class="card p-6 project-card-item" data-project="project8">
+                <img src="assets/img/Project 8/Screenshot 2025-09-24 155529.png" alt="Project 8" class="rounded-md mb-4 w-full h-auto object-cover">
+                <h3 class="text-xl font-bold mb-2">Heart Detection Data </h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    The development of artificial intelligence (AI) and machine learning technology has brought significant progress in various fields, including the health sector. One of the biggest challenges in the medical world is the early detection of non-communicable diseases, such as heart disease, which is the main cause of death worldwide. With advances in machine learning, this data can be used to develop faster and more accurate heart disease risk prediction models. This model allows medical personnel to carry out early detection, provide more appropriate interventions, and optimize resources in the health care system.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Google Cloud</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Data Analyst</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Python</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Machine Learning</span>
+                </div>
+                <a class="details-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer">
+                    <span>Show Details & Contributions</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Project Card 9 -->
+            <div class="card p-6 project-card-item" data-project="project9">
+                <img src="assets/img/Project 9/Screenshot 2025-09-24 181925.png" alt="Project 8" class="rounded-md mb-4 w-full h-auto object-cover">
+                <h3 class="text-xl font-bold mb-2">Speech & Voice Recognition </h3>
+                <p class="text-sm text-gray-500 mb-4">
+                   This project unites emotion detection and speech-to-text transcription capabilities into a single intelligent system. It processes raw audio input to first detect emotional tone—whether the speaker is happy, sad, angry, or neutral—and then transcribes the spoken words into text. Under the hood, the system applies signal processing techniques (e.g. Mel-Frequency Cepstral Coefficients / MFCCs) and machine learning models (e.g. CNNs, RNNs, or other classifiers) to interpret both the affective and linguistic layers of speech. The result is a dual-output model: emotion labeling + text transcription, useful for applications in call centers, e-learning feedback, accessibility tools, and conversational AI.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Google Cloud</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Data Analyst</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Python</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Machine Learning</span>
+                </div>
+                <a class="details-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer">
+                    <span>Show Details & Contributions</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+            
+             <!-- Project Card 10 -->
+            <div class="card p-6 project-card-item" data-project="project10">
+                <img src="assets/img/Project 10/Screenshot 2025-09-24 182311.png" alt="Project 8" class="rounded-md mb-4 w-full h-auto object-cover">
+                <h3 class="text-xl font-bold mb-2">Database Design </h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    A well-structured database is very important. This database will facilitate data storage, retrieval, and management for the proposed system, ensuring that all customer interactions are captured and utilized effectively.                 </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Report</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Google Docs</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Microsoft Access</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Figma</span>
+                    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Visual Paradigm</span>
+                </div>
+                <a class="details-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer">
+                    <span>Show Details & Contributions</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Project Card 11 -->
+<div class="card p-6 project-card-item" data-project="project11">
+    <img src="assets/img/Project 11/logo.png" alt="Project 11" class="rounded-md mb-4 w-full h-auto object-cover">
+    <h3 class="text-xl font-bold mb-2">Documentation Platform</h3>
+    <p class="text-sm text-gray-500 mb-4">
+        A Laravel-based web application for managing and organizing documentation. 
+        It provides CRUD features for documents, role-based access (Admin/User), 
+        and is styled with Tailwind + Vite. A unique feature idea is an 
+        <strong>Interactive Map of Bekasi</strong>, where users can click on districts 
+        to see related documentation instantly.
+    </p>
+    <div class="flex flex-wrap gap-2 mb-4">
+        <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Laravel</span>
+        <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Tailwind CSS</span>
+        <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">MySQL</span>
+        <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Vite</span>
+    </div>
+    <a class="details-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer">
+        <span>Show Details & Contributions</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+    </a>
+</div>
+
+<!-- Project Card 12 -->
+<div class="card p-6 project-card-item" data-project="project12">
+    <img src="assets/img/Project 12/logo.png" alt="Project 12" class="rounded-md mb-4 w-full h-auto object-cover">
+    <h3 class="text-xl font-bold mb-2">Kingshcut</h3>
+    <p class="text-sm text-gray-500 mb-4">
+        A Java-based desktop application developed in Eclipse.
+        The system demonstrates database-driven operations including CRUD 
+        functionality, user management, and reporting features. 
+        It served as an academic project to strengthen fundamental skills 
+        in database design, SQL connectivity, and Java application development. 
+    </p>
+    <div class="flex flex-wrap gap-2 mb-4">
+        <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Java</span>
+        <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Eclipse</span>
+        <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">MySQL</span>
+        <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">JDBC</span>
+    </div>
+    <a class="details-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer">
+        <span>Show Details & Contributions</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+    </a>
+</div>
+
+
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section (Timeline) -->
+<div class="timeline-container">
+  <!-- Timeline Item 1 -->
+  <div class="timeline-item left">
+    <div class="timeline-content card">
+      <div class="timeline-date">2025 - Present</div>
+      <h3 class="text-xl font-bold mb-2">Project Member, Information System Project Member</h3>
+      <p class="text-sm text-gray-400"><strong>Worked in a 12-member team</strong> to design and present an information system project for the university laboratory.</p>
+      <p class="text-sm text-gray-400"><strong>Developed and maintained backend services using Laravel,</strong> ensuring reliable performance and smooth system operations.</p>
+      <p class="text-sm text-gray-400"><strong>Engaged in weekly training sessions and discussions</strong> to enhance system development knowledge and teamwork.</p>
+      <p class="text-sm text-gray-400"><strong>Assisted in diagnosing and resolving technical issues,</strong> while providing recommendations to improve efficiency.</p>
+      <p class="text-sm text-gray-400"><strong>Currently researching AI integration opportunities</strong> to enhance future system features.</p>
+    </div>
+  </div>
+
+  <!-- Timeline Item 2 -->
+  <div class="timeline-item right">
+    <div class="timeline-content card">
+      <div class="timeline-date">2024 - 2025</div>
+      <h3 class="text-xl font-bold mb-2">Education Commission Activist, HIMSISFO</h3>
+      <p class="text-sm text-gray-400"><strong>Organized campus-wide academic events for 100+ students.</strong></p>
+      <p class="text-sm text-gray-400"><strong>Led marketing campaigns and secured resources</strong> for student events.</p>
+      <p class="text-sm text-gray-400"><strong>Designated as Person in Charge</strong> for various events, overseeing coordination and logistics.</p>
+      <p class="text-sm text-gray-400"><strong>Managed Responsi learning sessions</strong> to help students prepare for exams.</p>
+      <p class="text-sm text-gray-400"><strong>Contributed to improving academic support</strong> across campus via strategic initiatives.</p>
+    </div>
+  </div>
+
+  <!-- Timeline Item 3 -->
+  <div class="timeline-item left">
+    <div class="timeline-content card">
+      <div class="timeline-date">2023 - 2025</div>
+      <h3 class="text-xl font-bold mb-2">Volunteer & Social Engagement</h3>
+      <p class="text-sm text-gray-400"><strong>Team Leader – Video-Based Learning Project on AI Ethics in Education (2025):</strong> Led a 3-member team to create learning materials and currently managing production of an educational video.</p>
+      <p class="text-sm text-gray-400"><strong>Team Member – Interfaith Dialogue on Tolerance & Harmony (2024):</strong> Collaborated with a 5-member team to conduct interviews and compile a report on interfaith tolerance.</p>
+      <p class="text-sm text-gray-400"><strong>Team Leader – SDG 15: Life on Land Campaign (2024):</strong> Directed campaign planning, interviews, and produced a filmed report on sustainable land use.</p>
+      <p class="text-sm text-gray-400"><strong>Team Leader – Anti-Corruption Awareness Campaign (2023):</strong> Led content creation and presentation delivery for teachers and 30 high school students.</p>
+      <p class="text-sm text-gray-400"><strong>Team Member – “What Are Your SDGs?” Social Media Campaign (2023):</strong> Produced content & video and assisted with promotion across social media platforms.</p>
+    </div>
+  </div>
+
+  <!-- Timeline Item 4 -->
+  <div class="timeline-item right">
+    <div class="timeline-content card">
+      <div class="timeline-date">2021 - Present</div>
+      <h3 class="text-xl font-bold mb-2">Freelance Game Tester, Roblox Platform</h3>
+      <p class="text-sm text-gray-400"><strong>Tested 5+ community studio projects contributing over 400+ hours,</strong> focusing on feature quality, UI/UX, and bug detection. Wrote detailed feedback reports for developers.</p>
+      <p class="text-sm text-gray-400"><strong>Tested alpha/beta builds of Roblox games,</strong> identifying UI issues, glitched physics, and balancing problems; collaborated with developers across projects.</p>
+      <p class="text-sm text-gray-400"><strong>Conducted cross-platform gameplay testing in Roblox, verifying UI consistency, performance, and multiplayer behavior.</strong> Provided feedback that reduced post-launch glitches.</p>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<!-- Services & Expertise Section -->
+<section id="services" class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-extrabold section-title">My Expertise</h2>
+            <p class="mt-2 text-base md:text-lg section-subtitle max-w-2xl mx-auto">
+                Specialized in bridging business needs with technology solutions. Here's how I can help transform your business processes.
+            </p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Service Card 1 -->
+            <div class="card p-6 flex flex-col items-start">
+                <div class="icon-box mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0h6m-6 0h6m-6 0h4m-4 0h2m-2 0h2"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Web & Application Development</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    Build and maintain responsive web and mobile applications with modern frameworks.
+                </p>
+                <ul class="text-sm text-gray-600 space-y-2">
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Frontend</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Backend</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Mobile</li>
+                </ul>
+            </div>
+            
+            <!-- Service Card 2 -->
+            <div class="card p-6 flex flex-col items-start">
+                <div class="icon-box mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10m8 0h4m-4 0h-4m4 0h2m-2 0h2m-2 0h2M4 7h16a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Database Design & Management</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    Design and optimize database systems for performance and scalability.
+                </p>
+                <ul class="text-sm text-gray-600 space-y-2">
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Database Architecture</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Query Optimization</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Data Migration</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Data Modeling</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Backup Solutions</li>
+
+                </ul>
+            </div>
+
+            <!-- Service Card 3 -->
+            <div class="card p-6 flex flex-col items-start">
+                <div class="icon-box mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 21h7a2 2 0 002-2V9a2 2 0 00-2-2h-7m-6 2h2m-2-2h4a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2v-6a2 2 0 012-2zm0 0h12" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">System Analysis & Integration</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    Analyze and improve existing systems, while integrating APIs and services for better functionality.
+                </p>
+                <ul class="text-sm text-gray-600 space-y-2">
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Requirements Gathering & Documentation</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Solution Architecture</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>API Integration</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Gap Analysis</li>
+                </ul>
+            </div>
+            
+            <!-- Service Card 4 -->
+            <div class="card p-6 flex flex-col items-start">
+                <div class="icon-box mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">UI/UX Design & Prototyping</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    Create intuitive interfaces and user experiences for applications.
+                </p>
+                <ul class="text-sm text-gray-600 space-y-2">
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Wireframing & Prototyping</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>User-Centered Design</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Usability Testing</li>
+                </ul>
+            </div>
+
+            <!-- Service Card 5 -->
+            <div class="card p-6 flex flex-col items-start">
+                <div class="icon-box mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Digital Learning & AI Awareness</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    Develop educational content and tools that leverage AI responsibly.
+                </p>
+                <ul class="text-sm text-gray-600 space-y-2">
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>AI Tools</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>AI Best Practice</li>
+                </ul>
+            </div>
+
+            <!-- Service Card 6 -->
+            <div class="card p-6 flex flex-col items-start">
+                <div class="icon-box mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Collaboration</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    Guide organizations through digital transformation initiatives with strategic technology adoption.
+                </p>
+                <ul class="text-sm text-gray-600 space-y-2">
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Coordination</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Time Management</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Training Programs</li>
+                    <li class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Cross-Functional Collaboration</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tools & Applications Section -->
+<section id="tools" class="py-16 md:py-24 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-extrabold section-title">Tools & Applications</h2>
+            <p class="mt-2 text-base md:text-lg section-subtitle max-w-2xl mx-auto">
+                Proficient in various business and technology tools that enable data-driven decision making and process optimization.
+            </p>
+        </div>
+        
+        <div class="flex justify-center mb-8 space-x-2">
+            <button class="tab-button px-4 py-2 rounded-lg font-medium text-sm text-blue-600 bg-blue-100 transition-colors duration-200 active-tab" data-category="development">Development</button>
+            <button class="tab-button px-4 py-2 rounded-lg font-medium text-sm text-gray-600 bg-white hover:bg-gray-100 transition-colors duration-200" data-category="database">Database</button>
+            <button class="tab-button px-4 py-2 rounded-lg font-medium text-sm text-gray-600 bg-white hover:bg-gray-100 transition-colors duration-200" data-category="business">Business</button>
+            <button class="tab-button px-4 py-2 rounded-lg font-medium text-sm text-gray-600 bg-white hover:bg-gray-100 transition-colors duration-200" data-category="cloud">Cloud</button>
+            <button class="tab-button px-4 py-2 rounded-lg font-medium text-sm text-gray-600 bg-white hover:bg-gray-100 transition-colors duration-200" data-category="all">All</button>
+        </div>
+
+        <div class="p-8 bg-white rounded-2xl shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="category-title" class="text-xl font-bold">Development & Programming</h3>
+                <div class="flex space-x-2">
+                    <button id="tools-scroll-left" class="slider-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600 hover:text-blue-600 transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <button id="tools-scroll-right" class="slider-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600 hover:text-blue-600 transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="tools-container" class="tools-slider-container">
+  <div id="slider-content" class="tools-slider">
+    <!-- Development -->
+    <div class="card p-4 tool-card" data-category="development">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Python</h3>
+      <p class="text-sm text-blue-600 mb-2">Programming</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Building data pipelines</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="development">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">JavaScript</h3>
+      <p class="text-sm text-blue-600 mb-2">Web Development</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Creating web applications</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="development">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">React</h3>
+      <p class="text-sm text-blue-600 mb-2">Modern UI development</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Building interactive interfaces</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="development">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Git</h3>
+      <p class="text-sm text-blue-600 mb-2">Version Control</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Managing project versions</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="development">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">GitHub</h3>
+      <p class="text-sm text-blue-600 mb-2">Collaboration</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Code hosting, pull requests, issue tracking</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="development">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Visual Studio Code</h3>
+      <p class="text-sm text-blue-600 mb-2">Code Editor</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Main IDE for web and backend development</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="development">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eclipse/eclipse-original.svg" alt="Eclipse" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Eclipse</h3>
+      <p class="text-sm text-blue-600 mb-2">IDE</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Java development and debugging</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="development">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Figma</h3>
+      <p class="text-sm text-blue-600 mb-2">UI/UX Design Tool</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Wireframing, prototyping, and interface design</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="development">
+      <img src="assets/img/laragon.jfif" alt="Laragon" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Laragon</h3>
+      <p class="text-sm text-blue-600 mb-2">Local Development</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Running PHP/Laravel projects locally</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="development">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg" alt="Android Studio" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Android Studio</h3>
+      <p class="text-sm text-blue-600 mb-2">Mobile IDE</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Building and testing Flutter/Dart applications</p>
+    </div>
+    <div class="card p-4 tool-card" data-category="development">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" class="h-10 w-10 mb-2">
+  <h3 class="text-lg font-bold">CSS</h3>
+  <p class="text-sm text-blue-600 mb-2">Frontend</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Styling and layouts</p>
+</div>
+
+<div class="card p-4 tool-card" data-category="development">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg" alt="jQuery" class="h-10 w-10 mb-2">
+  <h3 class="text-lg font-bold">jQuery</h3>
+  <p class="text-sm text-blue-600 mb-2">Frontend</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: DOM manipulation and AJAX</p>
+</div>
+
+<div class="card p-4 tool-card" data-category="development">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="Vue.js" class="h-10 w-10 mb-2">
+  <h3 class="text-lg font-bold">Vue.js</h3>
+  <p class="text-sm text-blue-600 mb-2">Frontend</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Progressive web apps</p>
+</div>
+
+<div class="card p-4 tool-card" data-category="development">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/alpinejs/alpinejs-original.svg" alt="Alpine.js" class="h-10 w-10 mb-2">
+  <h3 class="text-lg font-bold">Alpine.js</h3>
+  <p class="text-sm text-blue-600 mb-2">Frontend</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Lightweight reactive components</p>
+</div>
+
+<div class="card p-4 tool-card" data-category="development">
+  <img src="https://astro.build/assets/press/astro-icon-light-gradient.svg" alt="Astro" class="h-10 w-10 mb-2">
+  <h3 class="text-lg font-bold">Astro</h3>
+  <p class="text-sm text-blue-600 mb-2">Frontend</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Static site generation</p>
+</div>
+
+    <!-- Database -->
+    <div class="card p-4 tool-card" data-category="database">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="SQL Server" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">SQL Server</h3>
+      <p class="text-sm text-blue-600 mb-2">Database</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Data querying & management</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="database">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">MySQL</h3>
+      <p class="text-sm text-blue-600 mb-2">Database</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Relational database design</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="database">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">PostgreSQL</h3>
+      <p class="text-sm text-blue-600 mb-2">Database</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Data integrity & security</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="database">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968313.png" alt="MySQL Workbench" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">MySQL Workbench</h3>
+      <p class="text-sm text-blue-600 mb-2">Database Tool</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Designing and managing relational databases</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="database">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="Firebase" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Firebase</h3>
+      <p class="text-sm text-blue-600 mb-2">Backend-as-a-Service</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Authentication, hosting, and real-time database</p>
+    </div>
+    <div class="card p-4 tool-card" data-category="development">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" class="h-10 w-10 mb-2">
+  <h3 class="text-lg font-bold">Node.js</h3>
+  <p class="text-sm text-blue-600 mb-2">Backend</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: JavaScript runtime</p>
+</div>
+
+<div class="card p-4 tool-card" data-category="development">
+  <img src="assets/img/Expressjs.png" alt="Express" class="h-10 w-10 mb-2">
+  <h3 class="text-lg font-bold">Express.js</h3>
+  <p class="text-sm text-blue-600 mb-2">Backend</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: REST APIs</p>
+</div>
+
+<div class="card p-4 tool-card" data-category="development">
+  <img src="assets/img/nestjs.jfif" alt="NestJS" class="h-10 w-10 mb-2">
+  <h3 class="text-lg font-bold">NestJS</h3>
+  <p class="text-sm text-blue-600 mb-2">Backend</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Scalable backend apps</p>
+</div>
+
+<div class="card p-4 tool-card" data-category="development">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/adonisjs/adonisjs-original.svg" alt="AdonisJS" class="h-10 w-10 mb-2">
+  <h3 class="text-lg font-bold">AdonisJS</h3>
+  <p class="text-sm text-blue-600 mb-2">Backend</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Full-stack framework</p>
+</div>
+<div class="card p-4 tool-card" data-category="development">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="Flutter" class="h-10 w-10 mb-2">
+  <h3 class="text-lg font-bold">Flutter</h3>
+  <p class="text-sm text-blue-600 mb-2">Mobile</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Cross-platform apps</p>
+</div>
+
+<div class="card p-4 tool-card" data-category="development">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" alt="Dart" class="h-10 w-10 mb-2">
+  <h3 class="text-lg font-bold">Dart</h3>
+  <p class="text-sm text-blue-600 mb-2">Mobile</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Programming with Flutter</p>
+</div>
+
+
+    <!-- Business -->
+    <div class="card p-4 tool-card" data-category="business">
+      <img src="assets/img/excel.png" alt="Microsoft Excel" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Microsoft Excel</h3>
+      <p class="text-sm text-blue-600 mb-2">Spreadsheet</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Financial modeling & analysis</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="business">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Figma</h3>
+      <p class="text-sm text-blue-600 mb-2">Design</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Designing user experiences</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="business">
+      <img src="assets/img/office.jfif" alt="Microsoft Office" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Microsoft Office / Google Workspace</h3>
+      <p class="text-sm text-blue-600 mb-2">Productivity Tools</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Documentation, presentations, and collaboration</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="business">
+      <img src="assets/img/miro.png" alt="Miro" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Miro</h3>
+      <p class="text-sm text-blue-600 mb-2">Collaboration</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Brainstorming & wireframing</p>
+    </div>
+    <!-- Canva -->
+<div class="card p-4 tool-card" data-category="business">
+  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/canva.svg" 
+       alt="Canva" class="h-10 w-10 mb-2" />
+  <h3 class="text-lg font-bold">Canva</h3>
+  <p class="text-sm text-blue-600 mb-2">Design</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Quick design and presentation templates</p>
+</div>
+
+<!-- Outlook -->
+<div class="card p-4 tool-card" data-category="business">
+  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/microsoftoutlook.svg" 
+       alt="Microsoft Outlook" class="h-10 w-10 mb-2" />
+  <h3 class="text-lg font-bold">Outlook</h3>
+  <p class="text-sm text-blue-600 mb-2">Email & Calendar</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Communication and scheduling</p>
+</div>
+
+<!-- Microsoft Teams -->
+<div class="card p-4 tool-card" data-category="business">
+  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/microsoftteams.svg" 
+       alt="Microsoft Teams" class="h-10 w-10 mb-2" />
+  <h3 class="text-lg font-bold">Microsoft Teams</h3>
+  <p class="text-sm text-blue-600 mb-2">Collaboration</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Meetings, chats, and team collaboration</p>
+</div>
+
+<!-- SmartPLS 4 (local logo needed) -->
+<div class="card p-4 tool-card" data-category="business">
+  <img src="assets/img/smartpls4.jfif" alt="SmartPLS 4" class="h-10 w-10 mb-2" />
+  <h3 class="text-lg font-bold">SmartPLS 4</h3>
+  <p class="text-sm text-blue-600 mb-2">SEM / Data Analysis</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Structural equation modeling</p>
+</div>
+
+<!-- Zoom -->
+<div class="card p-4 tool-card" data-category="business">
+  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/zoom.svg" 
+       alt="Zoom" class="h-10 w-10 mb-2" />
+  <h3 class="text-lg font-bold">Zoom</h3>
+  <p class="text-sm text-blue-600 mb-2">Meetings</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Remote meetings & webinars</p>
+</div>
+
+<!-- Google Meet -->
+<div class="card p-4 tool-card" data-category="business">
+  <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/googlemeet.svg" 
+       alt="Google Meet" class="h-10 w-10 mb-2" />
+  <h3 class="text-lg font-bold">Google Meet</h3>
+  <p class="text-sm text-blue-600 mb-2">Meetings</p>
+  <p class="text-xs text-gray-500 mb-2">Activity: Online video calls</p>
+</div>
+
+    <!-- Cloud -->
+    <div class="card p-4 tool-card" data-category="cloud">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" alt="Google Cloud" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Google Cloud</h3>
+      <p class="text-sm text-blue-600 mb-2">Cloud Computing</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Deploying applications</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="cloud">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="Firebase" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Firebase</h3>
+      <p class="text-sm text-blue-600 mb-2">Cloud Platform</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Hosting, Authentication, Realtime Database</p>
+    </div>
+
+    <div class="card p-4 tool-card" data-category="cloud">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure" class="h-10 w-10 mb-2">
+      <h3 class="text-lg font-bold">Microsoft Azure</h3>
+      <p class="text-sm text-blue-600 mb-2">Cloud Computing</p>
+      <p class="text-xs text-gray-500 mb-2">Activity: Managing cloud services</p>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<!-- Activities Section -->
+<section id="activities" class="py-16 md:py-24 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-extrabold section-title">Activities</h2>
+            <p class="mt-2 text-base md:text-lg section-subtitle max-w-2xl mx-auto">
+                Showcasing my involvement in community service and other impactful activities.
+            </p>
+        </div>
+        
+        <div id="activities-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Activity Card 1: Interfaith Dialogue -->
+<div class="card p-6 activity-card-item" data-activity="interfaith">
+  <img src="assets/img/Activity 3/IMG2.png" alt="Interfaith Dialogue" class="rounded-md mb-4 w-full h-auto object-cover">
+  <h3 class="text-xl font-bold mb-2">Interfaith Dialogue: Key to Tolerance and Harmony</h3>
+  <p class="text-sm text-gray-500 mb-4">
+    Collaborated with a 5-person team to interview participants and compile a report on promoting interfaith tolerance.
+  </p>
+  <div class="flex flex-wrap gap-2 mb-4">
+    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Teamwork</span>
+    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Research</span>
+    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Reporting</span>
+  </div>
+  <a class="view-pictures-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer" data-activity="interfaith">
+    <span>View Pictures</span>
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l-4.586-4.586a2 2 0 00-2.828 0L4 16m4 0l4.586-4.586a2 2 0 012.828 0L20 16" />
+    </svg>
+  </a>
+</div>
+      
+<!-- Activity Card 2: SDG 15 Campaign -->
+<div class="card p-6 activity-card-item" data-activity="sdg15">
+  <img src="assets/img/Activity 2/Observasi1.jpg" alt="SDG 15 Campaign" class="rounded-md mb-4 w-full h-auto object-cover">
+  <h3 class="text-xl font-bold mb-2">Volunteer Campaign on SDG 15: Life on Land</h3>
+  <p class="text-sm text-gray-500 mb-4">
+    Directed a 5-person team to develop and present a campaign on sustainable land use, including interviews and a filmed report with a recycling company.
+  </p>
+  <div class="flex flex-wrap gap-2 mb-4">
+    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Leadership</span>
+    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Sustainability</span>
+    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Campaign</span>
+  </div>
+  <a class="view-pictures-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer" data-activity="sdg15">
+    <span>View Pictures</span>
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l-4.586-4.586a2 2 0 00-2.828 0L4 16m4 0l4.586-4.586a2 2 0 012.828 0L20 16" />
+    </svg>
+  </a>
+</div>
+
+<!-- Activity Card 3: Anti-Corruption Campaign -->
+<div class="card p-6 activity-card-item" data-activity="anticorruption">
+  <img src="assets/img/Activity 1/Photo Dokumentasi 1 (Kelompok 4) (1).jpg" alt="Anti-Corruption Campaign" class="rounded-md mb-4 w-full h-auto object-cover">
+  <h3 class="text-xl font-bold mb-2">Anti-Corruption Awareness Campaign</h3>
+  <p class="text-sm text-gray-500 mb-4">
+    Led a 3-person team to design and deliver an anti-corruption awareness campaign for teachers and 30 students, including research and structured content presentation.
+  </p>
+  <div class="flex flex-wrap gap-2 mb-4">
+    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Leadership</span>
+    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Awareness</span>
+    <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">Education</span>
+  </div>
+  <a class="view-pictures-toggle text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer" data-activity="anticorruption">
+    <span>View Pictures</span>
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l-4.586-4.586a2 2 0 00-2.828 0L4 16m4 0l4.586-4.586a2 2 0 012.828 0L20 16" />
+    </svg>
+  </a>
+</div>
+
+
+</section>
+
+
+<!-- Contact Section -->
+<section id="contact" class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-extrabold section-title">Let's Connect</h2>
+            <p class="mt-2 text-base md:text-lg section-subtitle max-w-2xl mx-auto">
+                Interested in collaborating or have questions about business information technology? I'd love to hear from you and discuss potential opportunities.
+            </p>
+        </div>
+        <div class="max-w-4xl mx-auto bg-gray-50 p-8 rounded-2xl shadow-lg">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Send a Message Form -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Send a Message</h3>
+                    <form>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label for="full-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                                <input type="text" id="full-name" name="full-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                            </div>
+                            <div>
+                                <label for="email-address" class="block text-sm font-medium text-gray-700">Email Address</label>
+                                <input type="email" id="email-address" name="email-address" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="subject" class="block text-sm font-medium text-gray-700">Subject</label>
+                            <input type="text" id="subject" name="subject" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                            <textarea id="message" name="message" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white font-medium py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Get in Touch -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">My Contact</h3>
+                    <p class="text-gray-600 mb-6">
+                        I'm always open to discussing new opportunities, innovative projects, or answering questions about myself.
+                    </p>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-center">
+                            <div class="icon-box mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <a href="mailto:your.email@example.com" class="hover:underline">joshua.hutaurukl@gmail.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="icon-box mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </div>
+                            <span>+62 822 9919 1799</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="icon-box mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <span>Bekasi, Indonesia</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="icon-box mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6">
+                                    <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM4 19h4v-7H4z"/>
+                                    <path d="M6 3a2 2 0 100 4 2 2 0 000-4z"/>
+                                </svg>
+                            </div>
+                            <a href="http://www.linkedin.com/in/joshua-hutauruk-204b1433a" target="_blank" class="hover:underline">linkedin.com/in/Joshua</a>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="icon-box mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6">
+                                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.867-.013-1.708-2.783.601-3.366-1.34-3.366-1.34-.454-1.154-1.109-1.462-1.109-1.462-.908-.62.069-.608.069-.608 1.004.07 1.531 1.032 1.531 1.032.892 1.529 2.341 1.085 2.91.829.091-.64.351-1.085.636-1.336-2.22-.251-4.555-1.11-4.555-4.941 0-1.091.39-1.984 1.029-2.682-.103-.251-.446-1.268.097-2.658 0 0 .84-.27 2.75 1.025a9.567 9.567 0 012.55-.344c.833.003 1.664.114 2.457.324 1.909-1.29 2.748-1.025 2.748-1.025.546 1.39.202 2.407.099 2.658.64.698 1.028 1.59 1.028 2.682 0 3.84-2.339 4.686-4.568 4.933.359.31.678.924.678 1.861 0 1.347-.012 2.433-.012 2.766 0 .269.18.577.688.483C21.144 20.2 24 16.444 24 12.017A10.017 10.017 0 0012 2z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <a href="https://github.com/Josh882005" target="_blank" class="hover:underline">github.com/joshua</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-white py-6">
+    <div class="container mx-auto px-4 text-center text-sm opacity-75">
+        &copy; 2025 Joshua Getti Hutauruk. All rights reserved.
+    </div>
+</footer>
+
+<!-- Image Modal -->
+<div id="image-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title" class="text-xl font-bold"></h3>
+            <button id="modal-close-btn" class="modal-close">
+                &times;
+            </button>
+        </div>
+        <div id="image-gallery-container" class="image-gallery">
+            <!-- Images will be dynamically inserted here -->
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Data for the detailed view
+        const projectData = {
+            project1: {
+                title: 'Stora',
+                image: 'assets/img/Project 1/Screenshot 2025-09-23 194953.png',
+                description: 'Stora is a file-management & document processing platform. It combines a Laravel (PHP) backend with Python microservices to handle file analytics, transformations, and cloud storage. Users can upload, store, search, and process documents seamlessly.',
+                contributions: [
+                    'Designed and implemented the core architecture (backend, APIs, routing)',
+                    'Built document processing pipelines using Python services',
+                    'Implemented user authentication and role-based access control',
+                    'Developed storage and querying mechanisms for documents',
+                    'Designed automated deployment using Docker Compose'
+                ],
+                technologies: ['Laravel', 'Python', 'SQL Server', 'FastAPI', 'Docker', 'Excel'],
+                images: [
+                    'assets/img/Project 1/Screenshot 2025-09-23 194953.png',
+                    'assets/img/Project 1/Screenshot 2025-09-23 195004.png',
+                    'assets/img/Project 1/Screenshot 2025-09-23 195019.png',
+                    'assets/img/Project 1/Screenshot 2025-09-23 195037.png'
+                ]
+            },
+            project2: {
+                title: 'Habit Tracker',
+                image: 'assets/img/Project 2/Logo Track.png',
+                description: 'A mobile application built with Flutter & Firebase that helps users track and maintain daily habits. It features reminders, habit streaks, and progress visualization.',
+                contributions: [
+                    'Designed intuitive, responsive UI/UX in Flutter',
+                    'Developed data synchronization and storage modules using Firebase',
+                    'Implemented reminder / notification system for habit tracking',
+                    'Created user statistics & activity visualization',
+                    'Performed cross-platform testing and debugging'
+                ],
+                technologies: ['MySQL', 'PostgreSQL', 'Python', 'Django', 'Redis', 'Docker'],
+                reportUrl: 'https://www.canva.com/design/DAGmYGK6Zc4/8T6IaVsjh22eke4EPcL2Yg/edit?utm_content=DAGmYGK6Zc4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+                sourceUrl: 'https://github.com/Josh882005/Personal-Project.git',
+                images: [
+                    'assets/img/Project 2/Screenshot 2025-09-24 095136.png',
+                    'assets/img/Project 2/Screenshot 2025-09-24 095213.png',
+                    'assets/img/Project 2/Screenshot 2025-09-24 095230.png',
+                    'assets/img/Project 2/Screenshot 2025-09-24 095246.png',
+                    'assets/img/Project 2/Screenshot 2025-09-24 095315.png'
+                ]
+            },
+            project3: {
+                title: 'KosYuk!',
+                image: 'assets/img/Project 3/Screenshot 2025-09-24 125324.png',
+                description: 'KosYuk! is a conceptual project that envisions a digital platform (web and mobile) designed to help students and young professionals find affordable boarding houses (kos) in Jabodetabek and surrounding regions. The idea focuses on speed, reliability, and transparency by combining intuitive search filters, verified listings, and location-based recommendations. KosYuk! emphasizes trust between landlords and tenants, providing features such as verified reviews, secure booking, and clear pricing. My role focused on research, data analysis, and UI/UX design, ensuring the platform is user-friendly and meets the needs of its core audience. This project demonstrates ideation, prototyping, and design thinking for a consumer-focused digital product.',
+                contributions: [
+                    'Conducted market research and user needs analysis',
+                    'Gathered and structured boarding house data for the database',
+                    'Designed UI/UX wireframes and interactive prototyping',
+                    'Implemented search & filter flows based on user criteria',
+                    'Supported user testing, feedback collection, and iteration'
+                ],
+                technologies: ['Microsoft Power Automate', 'SharePoint', 'Azure', 'C#', '.NET', 'Quartz'],
+                demoUrl: 'https://www.figma.com/proto/B68DJESSllMYkWVrBaMgCZ/KosYUK-?node-id=0-1&t=i8q9uIBWkAa8pDE4-1',
+                sourceUrl: 'https://www.canva.com/design/DAGmqk18uCo/PFL8ez37yyoL6JO1cKMHww/edit?utm_content=DAGmqk18uCo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+                images: [
+                    'assets/img/Project 3/Screenshot 2025-09-24 125500.png',
+                    'assets/img/Project 3/Screenshot 2025-09-24 125511.png',
+                    'assets/img/Project 3/Screenshot 2025-09-24 125521.png'
+                ]
+            },
+            project4: {
+                title: 'BKENTWORKSHOP',
+                image: 'assets/img/Project 4/Screenshot 2025-09-24 130101.png',
+                description: 'BKENTWorkshop is a product concept aimed at improving how motorists interact with vehicle workshops by digitizing booking and maintenance services. The platform specializes in UI/UX development for applications that make it easier for users to schedule appointments, track service history, and manage repair requests. On the workshop side, the system provides dashboards for managing customer data, monitoring ongoing services, and streamlining communication. The idea combines user research, data analysis, and interface design to create an efficient ecosystem for both customers and workshop operators. My contribution focused on analyzing service workflows and designing intuitive mockups that balance simplicity and functionality.',
+                contributions: [
+                    'Researched user needs in automotive repair / maintenance domain',
+                    'Created interactive prototypes and mockups based on workflows',
+                    'Developed user interface designs and flows',
+                    'Conducted usability testing and iteration based on feedback',
+                    'Documented design guidelines and handover to development'
+                ],
+                technologies: ['SQL', 'Python', 'AWS Glue', 'AWS S3'],
+                demoUrl: 'https://www.figma.com/proto/PqckfaJi7f6K7I22Z23PyI/Untitled?node-id=0-1&t=toOhJwJlIafH4AGj-1',
+                sourceUrl: 'https://www.canva.com/design/DAGz3ijbk80/f1HJ58FueU-SZfs1k1mWvg/edit?utm_content=DAGz3ijbk80&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+            },
+            
+            project6: {
+                title: 'Titanic Survival Prediction',
+                image: 'assets/img/Project 7/Screenshot 2025-09-24 194406.png',
+                description: 'The Titanic Survival Prediction project is a machine learning exercise focused on applying data science methods to a well-known historical dataset. Using Python with Pandas and Scikit-learn, the project involved cleaning and preprocessing passenger data, performing exploratory analysis, and engineering meaningful features. Several machine learning models were trained and evaluated to predict passenger survival, comparing accuracy scores and identifying key factors that influenced outcomes, such as passenger class, gender, and age. This project demonstrates practical experience in data preprocessing, feature selection, and building predictive models, serving as an introduction to applied machine learning workflows.',
+                contributions: [
+                    'Performed exploratory data analysis to identify key features',
+                    'Preprocessed data using imputation and one-hot encoding',
+                    'Trained and evaluated multiple classification models, including Random Forest, Logistic Regression, and MLPClassifier',
+                    'Visualized model performance with confusion matrices'
+                ],
+                technologies: ['Python', 'Pandas', 'Scikit-learn', 'Matplotlib', 'Seaborn'],
+                reportUrl: 'https://colab.research.google.com/drive/1KIQa8GtQ4dqb9nBgbIhpPYgUoeSxQDV9?usp=sharing',
+                sourceUrl: 'https://github.com/Josh882005/Jupiter-Kaggle.git',
+                images : [
+                    'assets/img/Project 7/Screenshot 2025-09-24 194406.png',
+                    'assets/img/Project 7/Screenshot 2025-09-24 194725.png',
+                    'assets/img/Project 7/Screenshot 2025-09-24 194732.png'
+                ]
+            },
+            project7: {
+                title: 'Healink',
+                image: 'assets/img/Project 6/Screenshot 2025-09-24 153925.png',
+                description: 'Healink is a comprehensive concept for a travel assistance application that brings together multiple aspects of trip planning into one platform. It allows users to search and book flights, accommodations, and transportation while also providing itinerary management and navigation tools during travel. The goal is to simplify the end-to-end travel experience by integrating booking services with trip planning and real-time updates. My role centered on conducting market research, analyzing user needs, and creating UI/UX prototypes that demonstrate the app’s potential functionality. Healink showcases the ability to ideate large-scale consumer apps and visualize how design and research can shape travel solutions.',
+                contributions: [
+                    'Conducted market & user research to define key user journeys and features',
+                    'Created wireframes, interactive prototypes, and UI designs',
+                    'Defined and refined information architecture and navigation flows',
+                    'Participated in usability testing and iterated the design based on feedback'
+                ],
+                technologies: ['Research', 'Data Analysis', 'Design', 'UI/UX'],
+                demoUrl: 'https://www.figma.com/proto/PdGr3d7rwLkGNPpqiWRUgN/Healink?node-id=0-1&t=1nfSezj4WI7sNUrJ-1',
+                reportUrl: 'https://www.canva.com/design/DAGz4DNVHB0/By-7ZcvdfzMe3wKLnjEbMg/edit?utm_content=DAGz4DNVHB0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton'
+            },
+            project8: {
+                title: 'Heart Detection Data / Heart Disease Prediction',
+                image: 'assets/img/Project 8/Screenshot 2025-09-24 155529.png',
+                description: 'The Heart Detection Data project applies machine learning techniques to tackle one of the most critical challenges in healthcare: the early prediction of heart disease. Using structured datasets, the project built predictive models to analyze risk factors and classify potential outcomes, aiming to provide healthcare professionals with early warnings. Python and machine learning frameworks were used to train, test, and validate models, while Google Cloud enabled scalable computation and deployment. The project highlights how data science can support preventive healthcare by enabling early interventions, improving patient outcomes, and optimizing medical resources.',
+                contributions: [
+                    'Collected and cleaned clinical / patient datasets for analysis',
+                    'Engineered features and handled data preprocessing (imputation, normalization)',
+                    'Trained and compared multiple ML models to predict heart disease risk',
+                    'Evaluated model performance (ROC, precision/recall, confusion matrix)',
+                    'Deployed model on cloud infrastructure and integrated inference API'
+                ],
+                technologies: ['Research', 'Data Analysis', 'Google Cloud', 'Machine Learning'],
+                demoUrl: 'https://colab.research.google.com/drive/15OLuA-58vLPf1nT_nz5Shiq6OBXF2P3V?usp=sharing',
+                reportUrl: 'https://www.canva.com/design/DAGz4Pj0R68/XrXSKOO29YgIbXsm8lAZGA/edit?utm_content=DAGz4Pj0R68&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+                images : [
+                    'assets/img/Project 8/Screenshot 2025-09-24 155459.png',
+                    'assets/img/Project 8/Screenshot 2025-09-24 155506.png',
+                    'assets/img/Project 8/Screenshot 2025-09-24 155506.png',
+                    'assets/img/Project 8/Screenshot 2025-09-24 155520.png'
+                ]
+            },
+            project9: {
+                title: 'Speech & Voice Recognition (Emotion + Transcription)',
+                image: 'assets/img/Project 9/Screenshot 2025-09-24 181925.png',
+                description: 'This project focuses on multimodal AI by combining speech-to-text transcription with emotion detection in audio data. The system processes raw audio inputs, extracts acoustic features such as MFCCs, and applies machine learning models (Random Forest, CNN, LSTM) to classify emotional states. At the same time, it integrates speech-to-text processing, allowing audio to be transcribed into written text. The dual functionality enables applications in accessibility, call center analytics, and education, where both the content of speech and the underlying emotional tone are important. This project demonstrates the intersection of natural language processing, audio processing, and machine learning.',
+                contributions: [
+                    'Processed and analyzed audio datasets, including feature extraction (e.g. MFCCs)',
+                    'Built emotion recognition models using supervised learning techniques',
+                    'Developed a speech-to-text subsystem (e.g. via cloud APIs or local models)',
+                    'Integrated both modules to produce combined outputs (emotion + transcription)',
+                    'Evaluated performance, tuned parameters, and visualized results'
+                ],
+                technologies: ['Research', 'Data Analysis', 'Google Cloud', 'Machine Learning', 'Python'],
+                demoUrl: 'https://youtu.be/3iCOHN5DTts',
+                reportUrl: 'https://www.canva.com/design/DAGpqp_E70k/vuW3X8jWnWEb6n1cwUSp1Q/edit?utm_content=DAGpqp_E70k&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+                sourceUrl :'https://colab.research.google.com/drive/1zrfOUogVwLrKtW3HWnP5uO2uN5GBV_dT?usp=sharing',
+                images : [
+                    'assets/img/Project 9/Screenshot 2025-09-24 181241.png',
+                    'assets/img/Project 9/Screenshot 2025-09-24 181248.png',
+                    'assets/img/Project 9/Screenshot 2025-09-24 181256.png'
+                ]
+            },
+            project10: {
+                title: 'Database Design',
+                image: 'assets/img/Project 10/Screenshot 2025-09-24 182311.png',
+                description: 'The Database Design project focused on creating a structured and efficient data management solution for a proposed system. Using Visual Paradigm, the team designed entity-relationship diagrams (ERD), logical schemas, and workflow processes that ensure all customer interactions and transactions can be captured and retrieved effectively. Microsoft Access was used to build a working prototype of the database, while Figma supported the design of reporting interfaces for end-users. Documentation and reporting were prepared collaboratively using Google Docs. This project demonstrates understanding of database theory, schema design, prototyping, and the integration of data models with system requirements.',
+                contributions: [
+                    'Processed and analyzed audio datasets, including feature extraction (e.g. MFCCs)',
+                    'Built emotion recognition models using supervised learning techniques',
+                    'Developed a speech-to-text subsystem (e.g. via cloud APIs or local models)',
+                    'Integrated both modules to produce combined outputs (emotion + transcription)',
+                    'Evaluated performance, tuned parameters, and visualized results'
+                ],
+                technologies: ['Research', 'Data Analysis', 'Google Docs', 'Microsoft Access', 'Figma', 'Visual Paradigm'],
+                demoUrl: 'https://www.figma.com/proto/GnqBRrqWH3Y3XYiySsYk8c/Untitled?node-id=0-1&t=acJgYOoVg6wFDl6e-1',
+                reportUrl: 'https://docs.google.com/document/d/1D_uBF_a-Fgr5juxSh6cB5GgDPyQGQ_LfLzZIc0N3TYw/edit?usp=sharing',
+            },
+            project11: {
+            title: 'Bekasi Documentation Platform',
+            image: 'assets/img/Project 11/logo.png',
+            description: 'A Laravel-based web application designed to manage, organize, and present documentation related to the Bekasi area. The platform supports CRUD operations for documents, role-based authentication (Admin/User), and a clean UI built with Tailwind CSS and Vite. A unique proposed feature is an Interactive Map of Bekasi, allowing users to click on specific districts to view related documents. This combines geographical exploration with documentation management, making the system more engaging and context-aware.',
+            contributions: [
+        'Designed and implemented CRUD functionality for document management',
+        'Set up authentication and role-based access for Admin and User accounts',
+        'Structured MySQL database schema for storing documentation records',
+        'Integrated Tailwind CSS and Vite for modern, responsive UI design',
+        'Proposed and planned an Interactive Map feature to link documents with Bekasi districts'
+    ],
+    technologies: ['Laravel', 'Tailwind CSS', 'MySQL', 'Vite'],
+    demoUrl: 'https://binusianorg-my.sharepoint.com/personal/joshua_hutauruk_binus_ac_id/Documents/video3442241847.mp4?csf=1&web=1&e=AzBqbs&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D',
+    sourceUrl: '', // optional – GitHub repo or zipped source
+    images: [
+        'assets/img/Project 11/Screenshot 2025-09-27 112711.png',
+        'assets/img/Project 11/Screenshot 2025-09-27 112718.png'
+    ]
+},
+project12: {
+    title: 'Kingshcut',
+    image: 'assets/img/Project 12/logo.png',
+    description: 'Kingshcut is a Java-based desktop application developed in Eclipse. The project implements CRUD operations, database connectivity via JDBC, and user management features. It focuses on bridging database concepts with practical Java programming, serving as a foundation for later web and enterprise projects.',
+    contributions: [
+        'Designed MySQL database schema to support core application features',
+        'Implemented CRUD functionality using Java and JDBC',
+        'Developed user management module with authentication and validation',
+        'Built reporting and data retrieval functions for basic analytics',
+        'Applied object-oriented programming principles in Java for modularity'
+    ],
+    technologies: ['Java', 'Eclipse', 'MySQL', 'JDBC'],
+    demoUrl: '', // if you have video demo
+    sourceUrl: 'https://github.com/Josh882005/Kingshcut.git', // GitHub repo or zipped source
+    images: [
+        'assets/img/Project 12/Screenshot 2025-09-27 121623.png',
+        'assets/img/Project 12/Screenshot 2025-09-27 121613.png',
+        'assets/img/Project 12/Screenshot 2025-09-27 121619.png',
+        'assets/img/Project 12/Screenshot 2025-09-27 121630.png'
+    ]
+}
+
+
+        };
+
+        const activitiesData = {
+            
+            anticorruption: {
+                title: 'Anti-Corruption Awareness Campaign',
+                images: [
+                    'assets/img/Activity 1/Photo Dokumentasi 1 (Kelompok 4) (1).jpg',
+                    'assets/img/Activity 1/Photo Dokumentasi 2 (Kelompok 4) (1).jpg',
+                    'assets/img/Activity 1/Photo Dokumentasi 5 (Kelompok 4) (1).jpg'
+                ]
+            },
+            sdg15: {
+                title: 'Volunteer Campaign on SDG 15: Life on Land',
+                images: [
+                    'assets/img/Activity 2/Observasi2 (2).jpg',
+                    'assets/img/Activity 2/Screenshot 2025-09-23 174130.png',
+                    'assets/img/Activity 2/Wawancara2 (1).jpg'
+                ]
+            },
+        interfaith: {
+                title: 'Interfaith Dialogue: Key to Tolerance and Harmony',
+                images: [
+                    'assets/img/Activity 3/IMG_20241211_161638 (1).jpg',
+                    'assets/img/Activity 3/IMG1.png',
+                    'assets/img/Activity 3/IMG2.png'
+                ]
+            }
+            
+        };
+        
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const toolsSliderContent = document.getElementById('slider-content');
+        const toolCards = document.querySelectorAll('.tool-card');
+        const categoryTitle = document.getElementById('category-title');
+        const toolsScrollLeftBtn = document.getElementById('tools-scroll-left');
+        const toolsScrollRightBtn = document.getElementById('tools-scroll-right');
+
+        // Project details toggle functionality
+        let expandedProjectDetailsRow = null;
+        document.querySelectorAll('.details-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                const parentCard = this.closest('.project-card-item');
+                const projectId = parentCard.getAttribute('data-project');
+
+                if (expandedProjectDetailsRow && expandedProjectDetailsRow.previousElementSibling === parentCard) {
+                    expandedProjectDetailsRow.remove();
+                    expandedProjectDetailsRow = null;
+                    return;
+                }
+                
+                if (expandedProjectDetailsRow) {
+                    expandedProjectDetailsRow.remove();
+                }
+
+                const project = projectData[projectId];
+                const detailsHtml = `
+    <div class="card p-8 col-span-1 sm:col-span-2 lg:col-span-3">
+        <a id="project-details-close-btn" class="text-blue-600 font-medium hover:underline flex items-center mb-4 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+            <span>Show Less</span>
+        </a>
+        <div class="grid md:grid-cols-2 gap-8">
+            ${project.image ? `
+            <div class="col-span-2 md:col-span-1">
+                <img src="${project.image}" alt="${project.title}" class="rounded-md w-full h-auto object-cover mb-4">
+            </div>` : ''}
+
+            <div class="col-span-2 md:col-span-1">
+                ${project.title ? `<h3 class="text-2xl font-bold mb-2">${project.title}</h3>` : ''}
+                ${project.description ? `<p class="text-sm text-gray-500 mb-4">${project.description}</p>` : ''}
+
+                ${project.technologies && project.technologies.length > 0 ? `
+                <h4 class="text-lg font-bold mt-4">Technologies Used</h4>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    ${project.technologies.map(tech => `<span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">${tech}</span>`).join('')}
+                </div>` : ''}
+
+                ${project.contributions && project.contributions.length > 0 ? `
+                <h4 class="text-lg font-bold mt-4">My Contributions</h4>
+                <ul class="text-sm text-gray-600 space-y-1 ml-4 list-disc">
+                    ${project.contributions.map(contrib => `<li>${contrib}</li>`).join('')}
+                </ul>` : ''}
+
+                <div class="mt-6 flex space-x-4">
+                    ${project.demoUrl ? `<a href="${project.demoUrl}" target="_blank" class="inline-flex items-center space-x-2 bg-blue-600 text-white font-medium py-2 px-4 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-300">View Demo</a>` : ''}
+                    ${project.reportUrl ? `<a href="${project.reportUrl}" target="_blank" class="inline-flex items-center space-x-2 bg-blue-600 text-white font-medium py-2 px-4 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-300">View Report</a>` : ''}
+                    ${project.sourceUrl ? `<a href="${project.sourceUrl}" target="_blank" class="inline-flex items-center space-x-2 bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg shadow-md hover:bg-gray-300 transition-colors duration-300">View Source Code</a>` : ''}
+                    ${project.images && project.images.length > 0 ? `
+                        <a id="project-view-pictures-btn" class="inline-flex items-center space-x-2 bg-blue-500 text-white font-medium py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors duration-300 cursor-pointer" data-project-id="${projectId}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l-4.586-4.586a2 2 0 00-2.828 0L4 16m4 0l4.586-4.586a2 2 0 012.828 0L20 16" />
+                            </svg>
+                            <span>View Images</span>
+                        </a>` : ''}
+                </div>
+            </div>
+        </div>
+    </div>
+`;
+
+
+                const newRow = document.createElement('div');
+                newRow.className = 'col-span-1 sm:col-span-2 lg:col-span-3';
+                newRow.innerHTML = detailsHtml;
+
+                parentCard.after(newRow);
+                expandedProjectDetailsRow = newRow;
+
+                newRow.querySelector('#project-details-close-btn').addEventListener('click', function() {
+                    newRow.remove();
+                    expandedProjectDetailsRow = null;
+                });
+
+                if (newRow.querySelector('#project-view-pictures-btn')) {
+                    newRow.querySelector('#project-view-pictures-btn').addEventListener('click', function() {
+                        const imageGalleryContainer = document.getElementById('image-gallery-container');
+                        const modal = document.getElementById('image-modal');
+                        const modalTitle = document.getElementById('modal-title');
+                        
+                        imageGalleryContainer.innerHTML = '';
+                        project.images.forEach(imageUrl => {
+                            const img = document.createElement('img');
+                            img.src = imageUrl;
+                            img.alt = project.title;
+                            img.className = 'w-full object-contain h-auto rounded-lg';
+                            imageGalleryContainer.appendChild(img);
+                        });
+                        
+                        modalTitle.textContent = project.title;
+                        modal.style.display = 'flex';
+                    });
+                }
+                
+                newRow.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Activity details and modal functionality
+        document.querySelectorAll('.view-pictures-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                const activityId = this.getAttribute('data-activity');
+                const activity = activitiesData[activityId];
+                const imageGalleryContainer = document.getElementById('image-gallery-container');
+                const modal = document.getElementById('image-modal');
+                const modalTitle = document.getElementById('modal-title');
+                
+                imageGalleryContainer.innerHTML = '';
+                activity.images.forEach(imageUrl => {
+                    const img = document.createElement('img');
+                    img.src = imageUrl;
+                    img.alt = activity.title;
+                    img.className = 'w-full object-contain h-auto rounded-lg';
+                    imageGalleryContainer.appendChild(img);
+                });
+                
+                modalTitle.textContent = activity.title;
+                modal.style.display = 'flex';
+            });
+        });
+        
+        // Modal functionality for Activities
+        const modal = document.getElementById('image-modal');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        
+        modalCloseBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target.id === 'image-modal') {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Tool slider and category functionality on page load
+        function filterCards(category) {
+            toolCards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+        function updateCategoryTitle(category) {
+            const titles = {
+                'development': 'Development & Programming',
+                'database': 'Database',
+                'business': 'Business',
+                'cloud': 'Cloud',
+                'all': 'All Tools & Applications'
+            };
+            categoryTitle.textContent = titles[category] || 'Tools & Applications';
+        }
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('active-tab', 'bg-blue-100', 'text-blue-600');
+                    btn.classList.add('bg-white', 'text-gray-600');
+                });
+                button.classList.add('active-tab', 'bg-blue-100', 'text-blue-600');
+                button.classList.remove('bg-white', 'text-gray-600');
+                const category = button.getAttribute('data-category');
+                filterCards(category);
+                updateCategoryTitle(category);
+                toolsSliderContent.scrollLeft = 0;
+            });
+        });
+        toolsScrollLeftBtn.addEventListener('click', () => {
+            toolsSliderContent.scrollBy({ left: -300, behavior: 'smooth' });
+        });
+        toolsScrollRightBtn.addEventListener('click', () => {
+            toolsSliderContent.scrollBy({ left: 300, behavior: 'smooth' });
+        });
+
+        filterCards('development');
+        updateCategoryTitle('development');
+
+    });
+</script>
+</body>
+</html>
